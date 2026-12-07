@@ -1,7 +1,7 @@
 {
-  "version": "1.6.4",
+  "version": "1.6.5",
   "repo": "Azure/azure-verified-modules-managed-files",
-  "commit": "dfcfc31a19dbd8bbfe46226ef823a3d241a7a156",
-  "commitDate": "2026-12-04T16:49:54Z",
-  "updatedAt": "2026-12-04T17:49:47Z"
+  "commit": "63b1289ab490926d9cb3c669af268b745fe9410b",
+  "commitDate": "2026-12-04T17:50:42Z",
+  "updatedAt": "2026-12-07T01:59:06Z"
 }
