@@ -323,12 +323,10 @@ DESCRIPTION
     )
     error_message = "azure_monitor_profile.container_insights.container_network_logs must be one of: [\"Disabled\", \"Enabled\"]."
   }
-
   validation {
     condition     = try(var.azure_monitor_profile.container_insights.container_network_logs, null) == null || (try(var.azure_monitor_profile.container_insights.enabled, null) == true && try(var.azure_monitor_profile.container_insights.log_analytics_workspace_resource_id, null) != null)
     error_message = "Setting azure_monitor_profile.container_insights.container_network_logs requires container_insights.enabled = true and a log_analytics_workspace_resource_id."
   }
-
   validation {
     condition     = try(var.azure_monitor_profile.container_insights.log_analytics_workspace_resource_id, null) == null || can(provider::azapi::parse_resource_id("Microsoft.OperationalInsights/workspaces", var.azure_monitor_profile.container_insights.log_analytics_workspace_resource_id))
     error_message = "azure_monitor_profile.container_insights.log_analytics_workspace_resource_id must be a valid Log Analytics workspace resource ID."
