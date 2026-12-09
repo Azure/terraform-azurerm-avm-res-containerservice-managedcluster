@@ -271,7 +271,7 @@ resource "terraform_data" "approved_addons" {
 # add-on or managed feature outside var.approved_addons.
 data "azapi_resource" "cluster_features" {
   resource_id = module.aks.resource_id
-  type        = coalesce(var.resource_types.containerservice_managed_clusters.containerservice_managed_clusters, "Microsoft.ContainerService/managedClusters@2026-03-01")
+  type        = coalesce(var.resource_types.containerservice_managed_clusters.containerservice_managed_clusters, "Microsoft.ContainerService/managedClusters@2026-07-01")
   response_export_values = [
     "properties.addonProfiles",
     "properties.azureMonitorProfile",

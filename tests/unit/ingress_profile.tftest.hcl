@@ -210,7 +210,7 @@ run "omitted_preview_features_preserve_default_api" {
   command = apply
 
   assert {
-    condition     = azapi_resource.this.type == "Microsoft.ContainerService/managedClusters@2026-03-01"
+    condition     = azapi_resource.this.type == "Microsoft.ContainerService/managedClusters@2026-07-01"
     error_message = "Omitting ALB and kube-proxy configuration must preserve the stable default API."
   }
 }

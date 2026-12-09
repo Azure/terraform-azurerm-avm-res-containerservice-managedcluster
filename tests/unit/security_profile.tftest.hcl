@@ -121,3 +121,25 @@ run "image_integrity_rejects_automatic_clusters" {
     var.security_profile,
   ]
 }
+
+run "kubernetes_resource_object_encryption_profile_is_serialized" {
+  command = plan
+
+  variables {
+    security_profile = {
+      kubernetes_resource_object_encryption_profile = {
+        infrastructure_encryption = "Enabled"
+      }
+    }
+  }
+
+  assert {
+    condition     = azapi_resource.this.body.properties.securityProfile.kubernetesResourceObjectEncryptionProfile.infrastructureEncryption == "Enabled"
+    error_message = "infrastructureEncryption should be passed through to the managed cluster."
+  }
+
+  assert {
+    condition     = azapi_resource.this.type == "Microsoft.ContainerService/managedClusters@2026-07-01"
+    error_message = "The default cluster API should support the encryption profile."
+  }
+}

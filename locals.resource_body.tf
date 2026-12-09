@@ -199,6 +199,9 @@ locals {
         imageIntegrity = var.security_profile.image_integrity == null ? null : {
           enabled = var.security_profile.image_integrity.enabled
         }
+        kubernetesResourceObjectEncryptionProfile = var.security_profile.kubernetes_resource_object_encryption_profile == null ? null : {
+          infrastructureEncryption = var.security_profile.kubernetes_resource_object_encryption_profile.infrastructure_encryption
+        }
         workloadIdentity = var.security_profile.workload_identity == null ? null : {
           enabled = var.security_profile.workload_identity.enabled
         }

@@ -1333,7 +1333,7 @@ DESCRIPTION
 
 variable "resource_types" {
   type = object({
-    containerservice_managed_clusters             = optional(string, "Microsoft.ContainerService/managedClusters@2026-03-01")
+    containerservice_managed_clusters             = optional(string, "Microsoft.ContainerService/managedClusters@2026-07-01")
     containerservice_managed_clusters_agent_pools = optional(string, "Microsoft.ContainerService/managedClusters/agentpools@2026-01-02-preview")
   })
   default     = {}
@@ -1416,6 +1416,9 @@ variable "security_profile" {
     image_integrity = optional(object({
       enabled = optional(bool)
     }))
+    kubernetes_resource_object_encryption_profile = optional(object({
+      infrastructure_encryption = optional(string)
+    }))
     workload_identity = optional(object({
       enabled = optional(bool)
     }))
@@ -1425,7 +1428,7 @@ variable "security_profile" {
 Security profile for the container service cluster.
 
 - `azure_key_vault_kms` - Azure Key Vault key management service settings for the security profile.
-  - `enabled` - Whether to enable Azure Key Vault key management service. The default is false.
+  - `enabled` - Whether to enable Azure Key Vault key management service. The default is false. To turn off a previously enabled key management service set `enabled = false`. Setting `azure_key_vault_kms = null` only omits the block from the request and leaves the existing setting in place.
   - `key_id` - Identifier of Azure Key Vault key. See [key identifier format](https://docs.microsoft.com/en-us/azure/key-vault/general/about-keys-secrets-certificates#vault-name-and-object-name) for more details. When Azure Key Vault key management service is enabled, this field is required and must be a valid key identifier. When Azure Key Vault key management service is disabled, leave the field empty.
   - `key_vault_network_access` - Network access of the key vault. Network access of key vault. The possible values are `Public` and `Private`. `Public` means the key vault allows public access from all networks. `Private` means the key vault disables public access and enables private link. The default value is `Public`.
   - `key_vault_resource_id` - Resource ID of key vault. When keyVaultNetworkAccess is `Private`, this field is required and must be a valid resource ID. When keyVaultNetworkAccess is `Public`, leave the field empty.
@@ -1439,6 +1442,8 @@ Security profile for the container service cluster.
   - `interval_hours` - Image Cleaner scanning interval in hours.
 - `image_integrity` - THIS IS A VARIABLE USED FOR A PREVIEW SERVICE/FEATURE, MICROSOFT MAY NOT PROVIDE SUPPORT FOR THIS, PLEASE CHECK THE PRODUCT DOCS FOR CLARIFICATION. AKS Image Integrity validates signed images through Ratify and the Azure Policy add-on.
   - `enabled` - Whether to enable Image Integrity on the AKS cluster.
+- `kubernetes_resource_object_encryption_profile` - Encryption profile for Kubernetes resource objects (for example secrets in etcd).
+  - `infrastructure_encryption` - Whether to encrypt Kubernetes resource objects with a platform-managed key. Set to `Enabled` to turn it on. Can be combined with `azure_key_vault_kms` for a customer-managed key.
 - `workload_identity` - Workload identity settings for the security profile.
   - `enabled` - Whether to enable workload identity.
 
