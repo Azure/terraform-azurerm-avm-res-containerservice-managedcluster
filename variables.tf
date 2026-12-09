@@ -286,6 +286,14 @@ variable "azure_monitor_profile" {
         metric_labels_allowlist       = optional(string)
       }))
     }))
+    container_insights = optional(object({
+      enabled                             = optional(bool)
+      log_analytics_workspace_resource_id = optional(string)
+      disable_custom_metrics              = optional(bool)
+      disable_prometheus_metrics_scraping = optional(bool)
+      syslog_port                         = optional(number)
+      container_network_logs              = optional(string)
+    }))
   })
   default     = null
   description = <<DESCRIPTION
@@ -296,8 +304,23 @@ Azure Monitor addon profiles for monitoring the managed cluster.
   - `kube_state_metrics` - Kube State Metrics profile for the Azure Managed Prometheus addon. These optional settings are for the kube-state-metrics pod that is deployed with the addon. See aka.ms/AzureManagedPrometheus-optional-parameters for details.
     - `metric_annotations_allow_list` - Comma-separated list of Kubernetes annotation keys that will be used in the resource's labels metric (Example: 'namespaces=[kubernetes.io/team,...],pods=[kubernetes.io/team],...'). By default the metric contains only resource name and namespace labels.
     - `metric_labels_allowlist` - Comma-separated list of additional Kubernetes label keys that will be used in the resource's labels metric (Example: 'namespaces=[k8s-label-1,k8s-label-n,...],pods=[app],...'). By default the metric contains only resource name and namespace labels.
+- `container_insights` - Azure Monitor Container Insights profile for collecting logs from the cluster.
+  - `enabled` - Whether Azure Monitor Container Insights is enabled.
+  - `log_analytics_workspace_resource_id` - Fully qualified ARM resource ID of the Log Analytics workspace used for Container Insights logs.
+  - `disable_custom_metrics` - Whether custom metrics collection is disabled.
+  - `disable_prometheus_metrics_scraping` - Whether Prometheus scraping is disabled for Container Insights.
+  - `syslog_port` - The syslog host port. If omitted, the AKS service default is used.
+  - `container_network_logs` - Configures container network logs ingestion with Azure Monitor. If omitted, no container network logs are ingested.
 
 DESCRIPTION
+
+  validation {
+    condition = try(
+      var.azure_monitor_profile == null || var.azure_monitor_profile.container_insights == null || var.azure_monitor_profile.container_insights.container_network_logs == null || contains(["Disabled", "Enabled"], var.azure_monitor_profile.container_insights.container_network_logs),
+      true
+    )
+    error_message = "azure_monitor_profile.container_insights.container_network_logs must be one of: [\"Disabled\", \"Enabled\"]."
+  }
 }
 
 variable "bootstrap_profile" {

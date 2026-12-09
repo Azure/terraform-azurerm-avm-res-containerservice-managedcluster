@@ -2,7 +2,7 @@ resource "azapi_resource" "this" {
   location  = var.location
   name      = var.name
   parent_id = var.parent_id
-  # The preview API supports applicationLoadBalancer, kubeProxyConfig, and imageIntegrity.
+  # The preview API supports applicationLoadBalancer, kubeProxyConfig, imageIntegrity, and azureMonitorProfile.containerInsights.
   type                 = local.uses_preview_managed_cluster_api ? "Microsoft.ContainerService/managedClusters@2026-03-02-preview" : var.resource_types.containerservice_managed_clusters
   body                 = local.resource_body
   ignore_body_changes  = length(var.ignore_body_changes.containerservice_managed_clusters) > 0 ? var.ignore_body_changes.containerservice_managed_clusters : null
