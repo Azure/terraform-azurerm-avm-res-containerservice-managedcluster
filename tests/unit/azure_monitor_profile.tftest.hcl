@@ -70,7 +70,9 @@ run "invalid_container_network_logs_value_is_rejected" {
   variables {
     azure_monitor_profile = {
       container_insights = {
-        container_network_logs = "InvalidValue"
+        container_network_logs              = "InvalidValue"
+        enabled                             = true
+        log_analytics_workspace_resource_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/law-test"
       }
     }
   }
@@ -78,6 +80,71 @@ run "invalid_container_network_logs_value_is_rejected" {
   expect_failures = [
     var.azure_monitor_profile,
   ]
+}
+
+run "enabling_network_logs_requires_container_insights" {
+  command = plan
+
+  variables {
+    azure_monitor_profile = {
+      container_insights = {
+        container_network_logs              = "Enabled"
+        log_analytics_workspace_resource_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/law-test"
+      }
+    }
+  }
+
+  expect_failures = [var.azure_monitor_profile]
+}
+
+run "disabling_network_logs_requires_the_workspace" {
+  command = plan
+
+  variables {
+    azure_monitor_profile = {
+      container_insights = {
+        container_network_logs = "Disabled"
+        enabled                = true
+      }
+    }
+  }
+
+  expect_failures = [var.azure_monitor_profile]
+}
+
+run "reject_invalid_container_insights_workspace_id" {
+  command = plan
+
+  variables {
+    azure_monitor_profile = {
+      container_insights = {
+        container_network_logs              = "Enabled"
+        enabled                             = true
+        log_analytics_workspace_resource_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.Monitor/accounts/prom-test"
+      }
+    }
+  }
+
+  expect_failures = [var.azure_monitor_profile]
+}
+
+run "disabling_network_logs_does_not_disable_container_insights" {
+  command = plan
+
+  variables {
+    azure_monitor_profile = {
+      container_insights = {
+        container_network_logs              = "Disabled"
+        enabled                             = true
+        log_analytics_workspace_resource_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/law-test"
+      }
+    }
+  }
+
+  assert {
+    condition     = azapi_resource.this.body.properties.azureMonitorProfile.containerInsights.containerNetworkLogs == "Disabled" && azapi_resource.this.body.properties.azureMonitorProfile.containerInsights.enabled
+    error_message = "Disabling network log forwarding should keep Container Insights enabled."
+  }
 }
 
 run "container_insights_without_network_logs_uses_preview_api" {

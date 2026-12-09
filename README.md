@@ -804,7 +804,9 @@ Description: Azure Monitor addon profiles for monitoring the managed cluster.
   - `disable_custom_metrics` - Whether custom metrics collection is disabled.
   - `disable_prometheus_metrics_scraping` - Whether Prometheus scraping is disabled for Container Insights.
   - `syslog_port` - The syslog host port. If omitted, the AKS service default is used.
-  - `container_network_logs` - Configures container network logs ingestion with Azure Monitor. If omitted, no container network logs are ingested.
+  - `container_network_logs` - Set to `Enabled` or `Disabled` to manage forwarding of stored container network logs. When setting either value, set `enabled = true` and provide the existing Log Analytics workspace resource ID so Container Insights stays enabled. Omit this setting to use the Azure default.
+
+Enabling forwarding requires AKS 1.36 or later, Advanced Container Networking Services (ACNS), and the Cilium data plane. To collect and ingest logs, configure a `ContainerNetworkLog` custom resource and associate a Container Insights data collection rule that includes the `Microsoft-ContainerNetworkLogs` stream and an ingestion endpoint. This setting does not configure those prerequisites; `onboard_monitoring` alone does not configure the network-log stream. See [Set up container network logs](https://learn.microsoft.com/azure/aks/how-to-configure-container-network-logs) and [Azure Monitor network log onboarding](https://learn.microsoft.com/azure/azure-monitor/containers/container-insights-network-monitoring#onboarding-to-container-network-logs).
 
 Type:
 
