@@ -1465,6 +1465,10 @@ DESCRIPTION
     condition     = try(var.security_profile == null || var.security_profile.image_integrity == null || var.security_profile.image_integrity.enabled != true || var.sku.name != "Automatic", true)
     error_message = "security_profile.image_integrity.enabled is not supported for AKS Automatic clusters."
   }
+  validation {
+    condition     = try(var.security_profile == null || var.security_profile.kubernetes_resource_object_encryption_profile == null || var.security_profile.kubernetes_resource_object_encryption_profile.infrastructure_encryption == null || contains(["Enabled"], var.security_profile.kubernetes_resource_object_encryption_profile.infrastructure_encryption), true)
+    error_message = "security_profile.kubernetes_resource_object_encryption_profile.infrastructure_encryption must be one of: [\"Enabled\"]."
+  }
 }
 
 variable "service_mesh_profile" {

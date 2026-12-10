@@ -143,3 +143,19 @@ run "kubernetes_resource_object_encryption_profile_is_serialized" {
     error_message = "The default cluster API should support the encryption profile."
   }
 }
+
+run "kubernetes_resource_object_encryption_profile_rejects_invalid_values" {
+  command = plan
+
+  variables {
+    security_profile = {
+      kubernetes_resource_object_encryption_profile = {
+        infrastructure_encryption = "Disabled"
+      }
+    }
+  }
+
+  expect_failures = [
+    var.security_profile,
+  ]
+}
