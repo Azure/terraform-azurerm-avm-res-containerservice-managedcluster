@@ -59,7 +59,7 @@ run "container_network_logs_omitted_uses_default_api" {
   }
 
   assert {
-    condition     = azapi_resource.this.type == "Microsoft.ContainerService/managedClusters@2026-03-01"
+    condition     = azapi_resource.this.type == "Microsoft.ContainerService/managedClusters@2026-07-01"
     error_message = "The stable managed cluster API should remain the default when container network logs are not configured."
   }
 }
