@@ -24,8 +24,14 @@ Whether to enable monitoring resources. Set to false to disable monitoring even 
 DESCRIPTION
 
   validation {
-    condition     = !var.onboard_monitoring || try(var.addon_profile_oms_agent.config.log_analytics_workspace_resource_id, null) != null
-    error_message = "When `onboard_monitoring` is true, enable oms addon and provide `log_analytics_workspace_resource_id`."
+    condition = (
+      !var.onboard_monitoring ||
+      can(coalesce(
+        try(var.addon_profile_oms_agent.config.log_analytics_workspace_resource_id, null),
+        try(var.azure_monitor_profile.container_insights.enabled, false) == true ? try(var.azure_monitor_profile.container_insights.log_analytics_workspace_resource_id, null) : null
+      ))
+    )
+    error_message = "When `onboard_monitoring` is true, provide a Log Analytics workspace resource ID via `addon_profile_oms_agent.config.log_analytics_workspace_resource_id` or `azure_monitor_profile.container_insights.log_analytics_workspace_resource_id` (with `container_insights.enabled = true`)."
   }
 }
 
