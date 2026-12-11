@@ -66,6 +66,14 @@ Type: `string`
 
 The following input variables are optional (have default values):
 
+### <a name="input_enable_container_network_logs"></a> [enable\_container\_network\_logs](#input\_enable\_container\_network\_logs)
+
+Description: Whether to include the Microsoft-ContainerNetworkLogs stream and DCR ingestion endpoint for Container Insights.
+
+Type: `bool`
+
+Default: `false`
+
 ### <a name="input_ignore_body_changes"></a> [ignore\_body\_changes](#input\_ignore\_body\_changes)
 
 Description: Body-relative paths to ignore for each AzAPI resource, in dot notation. Changes take  

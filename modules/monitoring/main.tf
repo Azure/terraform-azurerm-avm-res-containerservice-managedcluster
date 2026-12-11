@@ -451,51 +451,46 @@ resource "azapi_resource" "dcr_msci" {
   type      = var.resource_types.insights_data_collection_rules
   body = {
     kind = "Linux"
-    properties = {
-      dataSources = {
-        extensions = [
-          {
-            name          = "ContainerInsightsExtension"
-            extensionName = "ContainerInsights"
-            extensionSettings = {
-              dataCollectionSettings : {
-                interval : "1m",
-                namespaceFilteringMode : "Off",
-                enableContainerLogV2 : true
+    properties = merge(
+      {
+        dataSources = {
+          extensions = [
+            {
+              name          = "ContainerInsightsExtension"
+              extensionName = "ContainerInsights"
+              extensionSettings = {
+                dataCollectionSettings : {
+                  interval : "1m",
+                  namespaceFilteringMode : "Off",
+                  enableContainerLogV2 : true
+                }
               }
+              streams = local.container_insights_streams
             }
-            streams = [
-              "Microsoft-ContainerLog",
-              "Microsoft-ContainerLogV2",
-              "Microsoft-KubeEvents",
-              "Microsoft-KubePodInventory"
-            ]
-          }
-        ]
-
-      }
-      destinations = {
-        logAnalytics = [
-          {
-            name                = "ciworkspace"
-            workspaceResourceId = var.log_analytics_workspace_id
-          }
-        ]
-      }
-      dataFlows = [
-        {
-          destinations = [
-            "ciworkspace"
           ]
-          streams = [
-            "Microsoft-ContainerLog",
-            "Microsoft-ContainerLogV2",
-            "Microsoft-KubeEvents",
-            "Microsoft-KubePodInventory"
+
+        }
+        destinations = {
+          logAnalytics = [
+            {
+              name                = "ciworkspace"
+              workspaceResourceId = var.log_analytics_workspace_id
+            }
           ]
         }
-      ]
-    }
+        dataFlows = [
+          {
+            destinations = [
+              "ciworkspace"
+            ]
+            streams = local.container_insights_streams
+          }
+        ]
+      },
+      var.enable_container_network_logs ? {
+        dataCollectionEndpointId = azapi_resource.dce_msprom.id
+      } : {}
+    )
   }
   ignore_body_changes    = length(var.ignore_body_changes.insights_data_collection_rules) > 0 ? var.ignore_body_changes.insights_data_collection_rules : null
   response_export_values = []

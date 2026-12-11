@@ -1,5 +1,7 @@
 locals {
   aks_cluster_name                           = basename(var.aks_cluster_id)
+  container_insights_base_streams            = ["Microsoft-ContainerLog", "Microsoft-ContainerLogV2", "Microsoft-KubeEvents", "Microsoft-KubePodInventory"]
+  container_insights_streams                 = var.enable_container_network_logs ? concat(local.container_insights_base_streams, ["Microsoft-ContainerNetworkLogs"]) : local.container_insights_base_streams
   msprom_data_collection_legacy_name         = "MSProm-${var.location}-${local.aks_cluster_name}"
   msprom_data_collection_name                = length(local.msprom_data_collection_legacy_name) <= 44 ? local.msprom_data_collection_legacy_name : local.msprom_data_collection_truncated_name
   msprom_data_collection_name_prefix         = "MSProm-${var.location}-"
