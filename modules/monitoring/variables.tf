@@ -28,6 +28,13 @@ variable "prometheus_workspace_id" {
   nullable    = false
 }
 
+variable "enable_container_network_logs" {
+  type        = bool
+  default     = false
+  description = "Whether to include the Microsoft-ContainerNetworkLogs stream and DCR ingestion endpoint for Container Insights."
+  nullable    = false
+}
+
 variable "ignore_body_changes" {
   type = object({
     alertsmanagement_prometheus_rule_groups    = optional(list(string), [])
